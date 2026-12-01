@@ -1,6 +1,7 @@
 /** Static hosts may serve .gz as a compressed response or as a gzip file.
  * Fetch already decodes Content-Encoding; inspect the payload to avoid decoding twice.
  */
+export function publicAsset(path:string){return import.meta.env.BASE_URL+path.replace(/^\//,'');}
 export async function decodeModelResponse(response:Response,expectedBytes:number,compressed:boolean):Promise<ArrayBuffer>{
  if(!response.ok)throw new Error('An anatomy file could not be loaded.');
  const payload=await response.arrayBuffer(),signature=new Uint8Array(payload,0,Math.min(2,payload.byteLength));
